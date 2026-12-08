@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f9edf1">
+  <title>С днём рождения, Полина! ♡</title>
+  <style>
+    /* ==========================================================
+       НАСТРОЙКИ ОТКРЫТКИ
+       Меняй эти цвета, чтобы настроить настроение всей страницы.
+       ========================================================== */
+    :root {
+      --pink: #e7a5b8;
+      --pink-deep: #b96f8c;
+      --lavender: #b8addb;
+      --peach: #f3c6b2;
+      --cream: #fffaf8;
+      --ink: #594956;
+      --muted: #887582;
+      --glass: rgba(255, 255, 255, .63);
+      --shadow: 0 22px 65px rgba(130, 87, 118, .11);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+      background: var(--cream);
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(255, 214, 219, .78), transparent 39%),
+        radial-gradient(ellipse at 88% 28%, rgba(213, 203, 241, .7), transparent 42%),
+        radial-gradient(ellipse at 40% 88%, rgba(255, 224, 205, .64), transparent 42%),
+        linear-gradient(145deg, #fff7f4, #f8eff7 55%, #f5effa);
+      background-attachment: fixed;
+    }
+
+    /* Декоративное мягкое свечение */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: .35;
+      pointer-events: none;
+      will-change: transform;
+    }
+    body::before { background: #f4b8c8; top: -150px; left: -140px; }
+    body::after { background: #c2b5e7; right: -160px; bottom: -150px; }
+
+    #ambience, #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ambience { z-index: 1; }
+    #fireworks { z-index: 20; }
+
+    main { position: relative; z-index: 2; }
+    .screen {
+      min-height: 100svh;
+      padding: 82px 22px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      scroll-snap-align: start;
+      isolation: isolate;
+    }
+    .content {
+      width: min(850px, 100%);
+      margin: auto;
+      text-align: center;
+    }
+
+    /* Типографика: системные шрифты, никаких CDN */
+    .script {
+      font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+      font-weight: 400;
+      letter-spacing: -.045em;
+    }
+    .eyebrow {
+      margin: 0 0 20px;
+      color: var(--pink-deep);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 auto 23px;
+      max-width: 800px;
+      color: #74566e;
+      font-size: clamp(3.2rem, 11vw, 7.3rem);
+      line-height: .99;
+      font-weight: 400;
+      letter-spacing: -.065em;
+      text-wrap: balance;
+      text-shadow: 0 8px 35px rgba(169, 112, 145, .12);
+    }
+    h1 .name {
+      display: block;
+      color: var(--pink-deep);
+    }
+    h2 {
+      margin: 0 0 24px;
+      color: #76566f;
+      font-size: clamp(2.35rem, 7vw, 4.5rem);
+      line-height: 1.04;
+      font-weight: 400;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+    h2 em { color: var(--pink-deep); font-style: normal; }
+    .lead {
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.8vw, 1.2rem);
+      line-height: 1.85;
+    }
+    .sparkle {
+      margin: 25px auto;
+      color: var(--pink);
+      font-size: 19px;
+      letter-spacing: .5em;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      margin-top: 30px;
+      padding: 14px 25px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(115deg, #df91ac, #b5a5d7 70%, #d9a6bd);
+      box-shadow: 0 13px 32px rgba(177, 115, 150, .24);
+      font: 650 13px/1 "Segoe UI", Arial, sans-serif;
+      letter-spacing: .035em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(177,115,150,.3); }
+    .button:active { transform: translateY(0) scale(.98); }
+    .button:focus-visible { outline: 3px solid #9a6c91; outline-offset: 4px; }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #9c8293;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      animation: cue 2s ease-in-out infinite;
+    }
+    .scroll-cue span { display: block; margin-top: 8px; font-size: 18px; }
+    @keyframes cue { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+    .letter {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(26px, 6vw, 54px);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 27px;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(15px);
+      text-align: left;
+    }
+    .letter p {
+      margin: 0 0 17px;
+      color: #705d6b;
+      font-size: clamp(1rem, 2.5vw, 1.12rem);
+      line-height: 1.9;
+    }
+    .letter p:last-child { margin-bottom: 0; }
+    .letter .hello {
+      color: var(--pink-deep);
+      font-size: 1.35rem;
+      font-weight: 650;
+    }
+
+    .memory-list {
+      display: grid;
+      gap: 13px;
+      max-width: 700px;
+      margin: 35px auto 0;
+      text-align: left;
+    }
+    .memory {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 21px;
+      border: 1px solid rgba(255,255,255,.88);
+      border-radius: 19px;
+      background: rgba(255,255,255,.58);
+      box-shadow: 0 12px 35px rgba(130,87,118,.06);
+      transition: transform .25s ease, background .25s ease;
+    }
+    .memory:hover { transform: translateX(4px); background: rgba(255,255,255,.78); }
+    .memory-icon {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      color: var(--pink-deep);
+      background: linear-gradient(145deg, #ffe2e6, #eee5fa);
+      font-size: 17px;
+    }
+    .memory p { margin: 0; color: #786675; font-size: 14px; line-height: 1.65; }
+    .memory strong { color: #76566f; font-weight: 650; }
+
+    .future-card {
+      max-width: 690px;
+      margin: 0 auto;
+      padding: clamp(30px, 7vw, 62px);
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,.9);
+      background: linear-gradient(135deg, rgba(255,255,255,.68), rgba(255,240,246,.55));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .future-card p {
+      margin: 0;
+      color: #766272;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.25rem, 3.8vw, 1.8rem);
+      line-height: 1.75;
+    }
+    .big-heart {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #d98eaa;
+      font-size: clamp(4.5rem, 13vw, 7rem);
+      filter: drop-shadow(0 10px 20px rgba(217,142,170,.28));
+      animation: heartbeat 2.4s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      13% { transform: scale(1.12); }
+      26% { transform: scale(1); }
+      39% { transform: scale(1.07); }
+    }
+    #final-message {
+      margin: 28px auto 0;
+      min-height: 1.4em;
+      color: var(--pink-deep);
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      opacity: 0;
+      transform: translateY(12px) scale(.97);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    #final-message.show { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* Появление секций и элементов при прокрутке */
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .85s ease, transform .85s cubic-bezier(.2,.7,.2,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: .12s; }
+    .d2 { transition-delay: .24s; }
+    .d3 { transition-delay: .36s; }
+    .d4 { transition-delay: .48s; }
+
+    .progress {
+      position: fixed;
+      z-index: 10;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: rgba(255,255,255,.25);
+    }
+    .progress span {
+      display: block;
+      width: 0; height: 100%;
+      background: linear-gradient(90deg, var(--pink), var(--lavender), var(--peach));
+      transform-origin: left;
+    }
+
+    @media (max-width: 600px) {
+      .screen { padding: 72px 19px; }
+      .letter { border-radius: 22px; }
+      .memory { grid-template-columns: 36px 1fr; gap: 11px; padding: 15px; }
+      .memory-icon { width: 35px; height: 35px; }
+      .scroll-cue { bottom: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <canvas id="ambience" aria-hidden="true"></canvas>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- 1. ПРИВЕТСТВИЕ -->
+    <section class="screen" id="welcome">
+      <div class="content">
+        <p class="eyebrow reveal">Сегодня твой день ✧</p>
+        <h1 class="script reveal d1">С Днём Рождения,<span class="name">Полина! 🎂</span></h1>
+        <div class="sparkle reveal d2">✧ · ♡ · ✧</div>
+        <p class="lead reveal d3">Я приготовил для тебя кое-что маленькое, но от всего сердца. Пролистай вниз — здесь несколько слов, которые мне хочется тебе сказать.</p>
+        <a class="button reveal d4" href="#greeting">Читать дальше <span>↓</span></a>
+      </div>
+      <div class="scroll-cue">Пролистай вниз <span>⌄</span></div>
+    </section>
+
+    <!-- 2. ПОЗДРАВЛЕНИЕ: можно свободно переписать абзацы под себя -->
+    <section class="screen" id="greeting">
+      <div class="content">
+        <p class="eyebrow reveal">От меня — тебе</p>
+        <h2 class="script reveal d1">Несколько слов<br><em>для тебя</em></h2>
+        <div class="letter reveal d2">
+          <p class="hello">Полина, с днём рождения! ♡</p>
+          <p>Я очень рад, что ты появилась в моей жизни. Кажется, мы знакомы совсем недавно, но за это короткое время ты уже успела стать человеком, от которого на душе становится теплее. И мне правда нравится то, что между нами начинается.</p>
+          <p>Мне нравится узнавать тебя понемногу: твои привычки, улыбку, мысли, маленькие особенности и то, как ты смотришь на мир. Даже самые обычные моменты рядом с тобой почему-то становятся особенными — и я ловлю себя на мысли, что хочется ещё.</p>
+          <p>Я не буду обещать целую вечность красивыми словами. Просто хочу, чтобы ты знала: мне хорошо с тобой, я ценю наше знакомство и с искренним интересом жду всего, что у нас впереди.</p>
+          <p>В твой новый год жизни желаю тебе побольше поводов улыбаться, смелости идти за своими желаниями, душевного спокойствия и людей рядом, с которыми ты можешь быть самой собой. Пусть хорошего будет гораздо больше, чем ты ожидаешь. И пусть сегодня ты почувствуешь, как сильно заслуживаешь счастья. 💗</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ВОСПОМИНАНИЯ: замени текст в квадратных скобках на ваши моменты -->
+    <section class="screen" id="month">
+      <div class="content">
+        <p class="eyebrow reveal">Самое начало нашей истории</p>
+        <h2 class="script reveal d1">Нам всего месяц,<br><em>но...</em></h2>
+        <p class="lead reveal d2">И даже за такой небольшой срок уже появляются моменты, которые хочется оставить с собой.</p>
+
+        <div class="memory-list">
+          <!-- МОМЕНТ 1: впиши ваше первое яркое воспоминание -->
+          <article class="memory reveal d1">
+            <div class="memory-icon">♡</div>
+            <p><strong>Тот самый момент:</strong> [момент 1 — например, наша первая встреча или разговор]</p>
+          </article>
+          <!-- МОМЕНТ 2: впиши вашу общую шутку или забавную историю -->
+          <article class="memory reveal d2">
+            <div class="memory-icon">☀</div>
+            <p><strong>То, от чего я улыбаюсь:</strong> [момент 2 — ваша внутренняя шутка или смешной случай]</p>
+          </article>
+          <!-- МОМЕНТ 3: добавь маленькую деталь, которая тебе особенно нравится -->
+          <article class="memory reveal d3">
+            <div class="memory-icon">✧</div>
+            <p><strong>Маленькая деталь:</strong> [момент 3 — её фраза, привычка или милая особенность]</p>
+          </article>
+          <!-- МОМЕНТ 4: необязательно — добавь совместный план или мечту -->
+          <article class="memory reveal d4">
+            <div class="memory-icon">🌷</div>
+            <p><strong>То, чего жду:</strong> [момент 4 — место, куда хотите сходить, или то, что хотите сделать вместе]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ПОЖЕЛАНИЕ НА БУДУЩЕЕ -->
+    <section class="screen" id="future">
+      <div class="content">
+        <p class="eyebrow reveal">И это только начало</p>
+        <h2 class="script reveal d1">Впереди ещё<br><em>столько всего</em></h2>
+        <div class="future-card reveal d2">
+          <p>Мне хочется однажды собрать с тобой целую коллекцию маленьких счастливых воспоминаний: спонтанных прогулок, долгих разговоров, смешных фотографий, уютных вечеров и новых мест. Не торопить события, а просто узнавать друг друга и радоваться тому, что мы рядом. Пусть у нашей истории будет много красивых первых разов. ♡</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ФИНАЛ: кнопка запускает полноэкранный фейерверк -->
+    <section class="screen" id="final">
+      <div class="content">
+        <p class="eyebrow reveal">И последнее, но самое важное</p>
+        <div class="big-heart reveal d1">♡</div>
+        <h2 class="script reveal d2">Пусть этот день<br><em>будет волшебным</em></h2>
+        <p class="lead reveal d3">Улыбайся, загадывай желания и не забывай, какая ты замечательная.</p>
+        <button class="button reveal d4" id="celebrate" type="button">Нажми 💕</button>
+        <p id="final-message" class="script" aria-live="polite">С днём рождения, любимая! ♡</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================
+       ПОЯВЛЕНИЕ ТЕКСТА ПРИ ПРОКРУТКЕ
+       ========================================================== */
+    const revealItems = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(item => revealObserver.observe(item));
+
+    /* Полоска прогресса прокрутки */
+    const progressBar = document.getElementById('progress-bar');
+    function updateProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+      progressBar.style.width = `${Math.min(100, progress * 100)}%`;
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    /* ==========================================================
+       ФОНОВЫЕ ЧАСТИЦЫ
+       Лёгкие светящиеся точки и мини-сердца на canvas.
+       ========================================================== */
+    const ambience = document.getElementById('ambience');
+    const aCtx = ambience.getContext('2d');
+    let w = 0, h = 0, dpr = 1, particles = [];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resizeCanvas(canvas, ctx) {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function createParticle(randomY = true) {
+      return {
+        x: Math.random() * w,
+        y: randomY ? Math.random() * h : h + 15,
+        r: 1 + Math.random() * 2.2,
+        speed: .18 + Math.random() * .42,
+        drift: (Math.random() - .5) * .28,
+        phase: Math.random() * Math.PI * 2,
+        alpha: .2 + Math.random() * .45
+      };
+    }
+    function initAmbience() {
+      resizeCanvas(ambience, aCtx);
+      particles = Array.from({ length: Math.min(55, Math.floor(w / 8)) }, () => createParticle());
+    }
+    function drawAmbience() {
+      aCtx.clearRect(0, 0, w, h);
+      particles.forEach(p => {
+        p.y -= p.speed;
+        p.x += p.drift + Math.sin(p.phase += .012) * .12;
+        if (p.y < -10) Object.assign(p, createParticle(false));
+        aCtx.beginPath();
+        aCtx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+        aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        aCtx.fill();
+      });
+      if (!reducedMotion) requestAnimationFrame(drawAmbience);
+    }
+    initAmbience();
+    if (!reducedMotion) drawAmbience();
+    window.addEventListener('resize', initAmbience);
+
+    /* ==========================================================
+       ФЕЙЕРВЕРК СЕРДЕЧЕК И КОНФЕТТИ
+       Запускается только после нажатия кнопки в финале.
+       ========================================================== */
+    const fireworks = document.getElementById('fireworks');
+    const fCtx = fireworks.getContext('2d');
+    let bursts = [];
+    let fireworkFrame = null;
+    const celebrateButton = document.getElementById('celebrate');
+    const finalMessage = document.getElementById('final-message');
+    const celebrationColors = ['#e58eaa', '#b8a7dd', '#f4c3ad', '#fff1f4', '#d6c5ed', '#f5d98d'];
+
+    function resizeFireworks() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      fireworks.width = Math.floor(window.innerWidth * ratio);
+      fireworks.height = Math.floor(window.innerHeight * ratio);
+      fCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    resizeFireworks();
+    window.addEventListener('resize', resizeFireworks);
+
+    function addBurst(x, y) {
+      const count = 34;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i / count) + Math.random() * .12;
+        const speed = 1.2 + Math.random() * 4.2;
+        bursts.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: .009 + Math.random() * .012,
+          size: 2 + Math.random() * 3.5,
+          color: celebrationColors[Math.floor(Math.random() * celebrationColors.length)],
+          heart: Math.random() > .62
+        });
+      }
+    }
+    function drawHeart(ctx, x, y, size) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(size / 18, size / 18);
+      ctx.beginPath();
+      ctx.moveTo(0, 6);
+      ctx.bezierCurveTo(-18, -5, -10, -17, 0, -8);
+      ctx.bezierCurveTo(10, -17, 18, -5, 0, 6);
+      ctx.fill();
+      ctx.restore();
+    }
+    function animateFireworks() {
+      fCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      bursts = bursts.filter(p => p.life > 0);
+      bursts.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= .985;
+        p.vy = p.vy * .985 + .018;
+        p.life -= p.decay;
+        fCtx.globalAlpha = Math.max(0, p.life);
+        fCtx.fillStyle = p.color;
+        if (p.heart) drawHeart(fCtx, p.x, p.y, p.size * 3);
+        else {
+          fCtx.beginPath();
+          fCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fCtx.fill();
+        }
+      });
+      fCtx.globalAlpha = 1;
+      if (bursts.length) fireworkFrame = requestAnimationFrame(animateFireworks);
+      else {
+        fCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        fireworkFrame = null;
+      }
+    }
+
+    celebrateButton.addEventListener('click', () => {
+      finalMessage.classList.add('show');
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight * .48;
+      // Несколько всплесков в разных местах экрана
+      addBurst(centerX, centerY);
+      addBurst(window.innerWidth * .2, window.innerHeight * .38);
+      addBurst(window.innerWidth * .8, window.innerHeight * .32);
+      addBurst(window.innerWidth * .5, window.innerHeight * .18);
+      if (!fireworkFrame) animateFireworks();
+      celebrateButton.textContent = 'Ещё раз! 💗';
+    });
+  </script>
+</body>
+</html>
